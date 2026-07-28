@@ -10,14 +10,13 @@ Este es el repositorio para el Proyecto Final **Valora Wallet**.
 
 ## Setup local
 
-El proyecto es un monorepo con `backend/` (Express + TypeScript) y `frontend/` (React + Vite + TypeScript), cada uno con sus propias dependencias.
+El proyecto es un monorepo con `backend/` (Express + TypeScript) y `frontend/` (React + Vite + TypeScript), cada uno con sus propias dependencias y su propio `.env` (no hay un `.env` único en la raíz).
 
-### Variables de entorno
-
-Copiar el archivo de ejemplo y completar los valores reales (no versionar el `.env`):
+### Clonar el repo
 
 ```bash
-cp .env.example .env
+git clone https://github.com/ACPerezJulia/valora-wallet-pf.git
+cd valora-wallet-pf
 ```
 
 ### Backend
@@ -25,6 +24,8 @@ cp .env.example .env
 ```bash
 cd backend
 npm install
+cp ../.env.example .env
+# completar backend/.env con tus propias credenciales (DATABASE_URL, JWT_SECRET, AWS, GEMINI_API_KEY, etc.)
 npm run dev
 ```
 
@@ -35,10 +36,13 @@ Scripts disponibles: `npm run dev` (desarrollo con recarga), `npm run build` (co
 ```bash
 cd frontend
 npm install
+# crear frontend/.env con la variable VITE_API_URL (ver .env.example en la raíz)
 npm run dev
 ```
 
 Scripts disponibles: `npm run dev` (servidor de desarrollo de Vite) y `npm run build` (build de producción).
+
+> `backend/src/config/env.ts` (via `dotenv/config`) y Vite leen el `.env` desde el directorio en el que corren el proceso — `backend/` y `frontend/` respectivamente — no desde la raíz del repo. Cada `.env` está en `.gitignore`, así que las credenciales de cada uno no se suben a git.
 
 ## Known issues
 
